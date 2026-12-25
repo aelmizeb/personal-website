@@ -15,7 +15,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "vitest"
+    "test": "vitest",
+    "articles": "node scripts/articles.mjs"
   },
   "dependencies": {
     "@heroicons/react": "2.2.0",
@@ -39,6 +40,7 @@
     "@types/sanitize-html": "^2.16.2",
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.3",
+    "firebase-admin": "^14.7.0",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vitest": "^5.1.2"
