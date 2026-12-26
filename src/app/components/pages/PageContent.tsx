@@ -15,7 +15,7 @@ export default function PageContent({ page }: { page: Page } ) {
       </motion.h1>
 
       <div
-        className="prose dark:prose-invert max-w-none"
+        className="article-content"
         dangerouslySetInnerHTML={{ __html: page.content }}
       />
     </div>
