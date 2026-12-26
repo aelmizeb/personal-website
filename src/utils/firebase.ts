@@ -137,3 +137,21 @@ export async function getPrivacyPage(lang: string): Promise<Page | null> {
     content: page.content,
   } as Page;
 }
+// -------------------------------
+// Translations
+// -------------------------------
+// Returns the English and French slugs of the article or page that has `slug`
+// in `lang`, so a page can link to its other-language version.
+export async function getLocalizedSlugs(
+  collectionName: "articles" | "pages",
+  slug: string,
+  lang: string
+): Promise<{ en: string; fr: string } | null> {
+  const field = lang === "fr" ? "slug_fr" : "slug";
+  const q = query(collection(db, collectionName), where(field, "==", slug), limit(1));
+  const querySnapshot = await getDocs(q);
+  if (querySnapshot.empty) return null;
+
+  const data = querySnapshot.docs[0].data();
+  return { en: data.slug, fr: data.slug_fr || data.slug };
+}

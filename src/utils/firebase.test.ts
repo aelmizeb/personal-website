@@ -60,6 +60,7 @@ import {
   getPages,
   getPageBySlug,
   getPrivacyPage,
+  getLocalizedSlugs,
 } from "./firebase";
 
 // ---------------------------------------------------------------------------
@@ -396,5 +397,45 @@ describe("getPrivacyPage", () => {
     const page = await getPrivacyPage("en");
 
     expect(Object.keys(page!)).toEqual(["slug", "title", "content"]);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Tests: getLocalizedSlugs
+// ---------------------------------------------------------------------------
+describe("getLocalizedSlugs", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it("looks up an English slug in the slug field of the given collection", async () => {
+    mockGetDocs.mockResolvedValue(makeSnapshot([makeDoc(articleData)]));
+
+    const slugs = await getLocalizedSlugs("articles", "my-article", "en");
+
+    expect(mockCollection).toHaveBeenCalledWith(expect.anything(), "articles");
+    expect(mockWhere).toHaveBeenCalledWith("slug", "==", "my-article");
+    expect(mockLimit).toHaveBeenCalledWith(1);
+    expect(slugs).toEqual({ en: "my-article", fr: "mon-article" });
+  });
+
+  it("looks up a French slug in the slug_fr field", async () => {
+    mockGetDocs.mockResolvedValue(makeSnapshot([makeDoc(articleData)]));
+
+    const slugs = await getLocalizedSlugs("pages", "mon-article", "fr");
+
+    expect(mockCollection).toHaveBeenCalledWith(expect.anything(), "pages");
+    expect(mockWhere).toHaveBeenCalledWith("slug_fr", "==", "mon-article");
+    expect(slugs).toEqual({ en: "my-article", fr: "mon-article" });
+  });
+
+  it("uses the English slug for French when slug_fr is missing", async () => {
+    mockGetDocs.mockResolvedValue(makeSnapshot([makeDoc({ slug: "only-en" })]));
+
+    expect(await getLocalizedSlugs("pages", "only-en", "en")).toEqual({ en: "only-en", fr: "only-en" });
+  });
+
+  it("returns null when nothing matches", async () => {
+    mockGetDocs.mockResolvedValue(makeSnapshot([]));
+
+    expect(await getLocalizedSlugs("articles", "missing", "en")).toBeNull();
   });
 });

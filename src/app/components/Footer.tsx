@@ -1,11 +1,15 @@
 "use client";
 
+import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
+import { footerRoutes, localizedHref } from '@/utils/routes';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Footer() {
   const { t } = useTranslation();
-  
+  const { lang } = useLanguage();
+
   return (
     <footer className="bg-surface-muted dark:bg-dark border-t border-surface-edge dark:border-gray-800">
       <div className="container max-w-7xl mx-auto px-4 py-8">
@@ -16,6 +20,18 @@ export default function Footer() {
             </p>
           </div>
           
+          <nav aria-label={t('footer.legal', 'Legal')} className="mb-4 md:mb-0 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+            {footerRoutes.map((item) => (
+              <Link
+                key={item.label}
+                href={localizedHref(item, lang)}
+                className="text-secondary hover:text-primary transition-colors"
+              >
+                {t(`navbar.${item.label}`, item.label)}
+              </Link>
+            ))}
+          </nav>
+
           <div className="flex space-x-6">
             <a
               href="https://github.com/aelmizeb"

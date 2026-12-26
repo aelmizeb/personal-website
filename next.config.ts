@@ -1,13 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export",              // Enable static export
-  trailingSlash: true,          // Required for static routing
+  output: "export",       // Static export for GitHub Pages
+  trailingSlash: true,    // Pages are written as /path/index.html, so /path and /path/ both resolve
   images: {
-    unoptimized: true,          // Disable image optimization (needed for static export)
+    unoptimized: true,    // No image optimization server in a static export
   },
-  basePath: "/personal-website",  // Replace with your GitHub repo name
-  assetPrefix: "/personal-website/",
 };
 
 export default nextConfig;

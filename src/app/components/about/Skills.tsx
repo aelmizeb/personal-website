@@ -1,6 +1,6 @@
 'use client'
 
-import { FaCode, FaLaptopCode, FaGraduationCap } from 'react-icons/fa'
+import { FaCode, FaLaptopCode, FaGraduationCap, FaRobot } from 'react-icons/fa'
 import { motion } from 'framer-motion'
 import { 
   fadeInUp,
@@ -28,7 +28,7 @@ export default function Skills() {
           {t('common.skills')}
         </motion.h2>
         <motion.div 
-          className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6"
           variants={staggerContainer}
           initial="initial"
           animate="animate"
@@ -81,6 +81,23 @@ export default function Skills() {
               <li>CI/CD / GitHub Actions</li>
               <li>Android / Flutter</li>
               <li>Jest / Playwright</li>
+            </ul>
+          </motion.div>
+
+          <motion.div 
+            className="surface-card dark:bg-dark/50 p-6 rounded-lg shadow-md"
+            variants={fadeInUp}
+            {...cardHover}
+            transition={{ type: "spring", stiffness: 300 }}
+          >
+            <FaRobot className="h-8 w-8 text-primary mb-4" />
+            <h3 className="text-xl font-semibold mb-2">{t('common.ai')}</h3>
+            <ul className="text-secondary space-y-2">
+              <li>Claude Code / Codex</li>
+              <li>Agents / Sub-agents / MCP</li>
+              <li>Claude Code plugins / VS Code extensions</li>
+              <li>llama.cpp / Local LLMs / Continue</li>
+              <li>Tokens / Context / LLM costs</li>
             </ul>
           </motion.div>
         </motion.div>
