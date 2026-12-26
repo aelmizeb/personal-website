@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { fadeInDown } from '@/utils/animations'
 import Bio from "./Bio";
 import Education from "./Education";
+import Certificates from "./Certificates";
 import Experience from "./Experience";
 import Skills from "./Skills";
 import Clients from "./Clients";
@@ -27,6 +28,7 @@ export default function MainContent() {
       <Skills />
       <Experience />
       <Education />
+      <Certificates />
     </div>
   )
 }
