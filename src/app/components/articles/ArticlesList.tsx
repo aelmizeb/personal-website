@@ -1,44 +1,18 @@
 'use client'
 
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ArrowUpRightIcon, CalendarDaysIcon, ClockIcon } from '@heroicons/react/24/outline';
 import { fadeInDown, staggerContainer } from '@/utils/animations';
 import { Article } from "@/types";
-import { getArticles } from "@/utils/firebase";
 import { formatArticleDate, getArticleImageSrc, getArticleReadingTime } from '@/utils/articles';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTranslation } from 'react-i18next';
 
-export default function ArticlesList() {
+export default function ArticlesList({ articles }: { articles: Article[] }) {
   const { t, ready } = useTranslation();
   const { lang } = useLanguage();
-
-  const [articles, setArticles] = useState<Article[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    if (!ready) return;
-    let isCurrent = true;
-
-    getArticles(lang)
-      .then(data => {
-        if (isCurrent) setArticles(data);
-      })
-      .catch(err => {
-        console.error('Error loading articles:', err);
-        if (isCurrent) setArticles([]);
-      })
-      .finally(() => {
-        if (isCurrent) setIsLoading(false);
-      });
-
-    return () => {
-      isCurrent = false;
-    };
-  }, [lang, ready]);
 
   if (!ready) return null;
 
@@ -58,13 +32,7 @@ export default function ArticlesList() {
           </p>
         </motion.div>
 
-        {isLoading ? (
-          <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3" aria-label={t('common.loading')}>
-            {[0, 1, 2].map((item) => (
-              <div key={item} className="h-112 animate-pulse rounded-3xl bg-gray-100 dark:bg-gray-800" />
-            ))}
-          </div>
-        ) : (
+        {articles.length > 0 && (
           <motion.div
             className="grid gap-7 md:grid-cols-2 lg:grid-cols-3"
             variants={staggerContainer}
@@ -72,7 +40,7 @@ export default function ArticlesList() {
             animate="animate"
           >
             {articles.map((article, index) => {
-              const href = `/${lang}/articles/${article.slug}`;
+              const href = `/${lang}/articles/${article.slug}/`;
 
               return (
                 <motion.article
@@ -124,7 +92,7 @@ export default function ArticlesList() {
           </motion.div>
         )}
 
-        {!isLoading && articles.length === 0 && (
+        {articles.length === 0 && (
           <p className="rounded-3xl border border-dashed border-gray-300 py-16 text-center text-gray-500 dark:border-gray-700 dark:text-gray-400">
             {t('articles.empty')}
           </p>

@@ -6,7 +6,7 @@ import { SunIcon, MoonIcon, Bars3Icon, XMarkIcon } from '@heroicons/react/24/out
 import { useTheme } from '../context/ThemeContext';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Routes, Route } from '@/utils/routes';
+import { navRoutes, localizedHref } from '@/utils/routes';
 import { useLanguage } from '../context/LanguageContext';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -21,20 +21,13 @@ export default function Navbar() {
 
   const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
 
-  // Prefix current lang to every route
-  const localizedHref = (item: Route) => {
-    const path = item.href[lang]; // get the path for current language
-    if (path.startsWith(`/${lang}`)) return path; // if already prefixed we keep it
-    return path === '/' ? `/${lang}` : `/${lang}${path}`;
-  };
-
   return (
     <nav className="site-nav fixed inset-x-0 top-0 bg-surface/90 dark:bg-dark/80 backdrop-blur-sm z-50">
       <div className="container max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-16">
 
           {/* Logo */}
-          <Link href={`/${lang}`} className="shrink-0 text-xl font-bold text-primary">
+          <Link href={`/${lang}/`} className="shrink-0 text-xl font-bold text-primary">
             <Image
               src={`${basePath}/logo.webp`}
               alt={t('navbar.logoAlt', 'Abdellatif EL MIZEB portfolio website')}
@@ -46,10 +39,10 @@ export default function Navbar() {
 
           {/* Desktop menu */}
           <div className="hidden lg:flex items-center space-x-8">
-            {Routes.map((item) => (
+            {navRoutes.map((item) => (
               <Link
                 key={item.label}
-                href={localizedHref(item)}
+                href={localizedHref(item, lang)}
                 className="whitespace-nowrap hover:text-primary transition-colors"
               >
                 {t(`navbar.${item.label}`, item.label)}
@@ -106,7 +99,7 @@ export default function Navbar() {
               className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain lg:hidden"
             >
               <div className="py-4 space-y-4">
-                {Routes.map((item, index) => (
+                {navRoutes.map((item, index) => (
                   <motion.div
                     key={item.label}
                     initial={{ opacity: 0, x: -20 }}
@@ -114,7 +107,7 @@ export default function Navbar() {
                     transition={{ delay: index * 0.1 }}
                   >
                     <Link
-                      href={localizedHref(item)}
+                      href={localizedHref(item, lang)}
                       className="block py-2 hover:text-primary transition-colors"
                       onClick={() => setIsMobileMenuOpen(false)}
                     >

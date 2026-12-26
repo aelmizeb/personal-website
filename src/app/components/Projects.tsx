@@ -4,25 +4,11 @@ import Image from 'next/image';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer } from '@/utils/animations';
-import { getProjects } from '@/utils/firebase';
-import { useEffect, useState } from 'react';
 import type { Project } from '@/types';
 import { basePath } from '@/utils/constants';
 import { t } from 'i18next';
-import { useLanguage } from '@/app/context/LanguageContext';
 
-export default function Projects() {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const { lang } = useLanguage();
-
-  useEffect(() => {
-    const fetchProjects = async () => {
-      const data = await getProjects(lang)
-      setProjects(data)
-    }
-    fetchProjects()
-  }, [lang]);
-
+export default function Projects({ projects }: { projects: Project[] }) {
   return (
     <section className="py-20">
       <div className="container max-w-7xl mx-auto px-4">

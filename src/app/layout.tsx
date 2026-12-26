@@ -7,6 +7,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Script from "next/script";
 import CookieBanner from "./components/CookieBanner";
+import { SITE_URL, SITE_NAME, DEFAULT_IMAGE } from "@/utils/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,11 +21,14 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-
 export const metadata: Metadata = {
-  title: "Abdellatif EL MIZEB | Portfolio",
-  description: "Software Engineer specializing in Magento, Vue, Nuxt, and Cloud solutions.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Abdellatif EL MIZEB | Lead & Full Stack Developer",
+    template: "%s | Abdellatif EL MIZEB",
+  },
+  description:
+    "Lead and Full Stack developer specializing in Magento / Adobe Commerce, Vue, Nuxt and Next.js, building open-source tools around AI coding assistants.",
   keywords: [
     "Abdellatif EL MIZEB",
     "Magento",
@@ -32,19 +36,16 @@ export const metadata: Metadata = {
     "Mage-OS",
     "Nuxt",
     "Vue",
+    "Next.js",
     "Strapi",
-    "Developer",
+    "Claude Code",
+    "AI-assisted development",
     "Lead Developer",
-    "Portfolio",
-    "Web Development",
+    "Full Stack Developer",
   ],
   openGraph: {
-    title: "Abdellatif EL MIZEB | Portfolio",
-    description: "Lead & Fullstack developer",
-    url: SITE_URL,
-    siteName: "Abdellatif Portfolio",
-    images: [{ url: `${SITE_URL}/profile.png`, width: 1200, height: 630 }],
-    locale: "en_US",
+    siteName: SITE_NAME,
+    images: [{ url: DEFAULT_IMAGE }],
     type: "website",
   },
   manifest: "/manifest.json",

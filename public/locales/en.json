@@ -13,7 +13,8 @@
     "frontend": "Frontend",
     "toolsAndOthers": "Tools & Others",
     "learnMore": "Learn more",
-    "cookiesMessage": "This website uses cookies to enhance the user experience."
+    "cookiesMessage": "This website uses cookies to enhance the user experience.",
+    "ai": "AI"
   },
   "navbar": {
     "logoAlt": "Abdellatif EL MIZEB portfolio website",
@@ -28,7 +29,8 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "lightMode": "Light Mode",
-    "darkMode": "Dark Mode"
+    "darkMode": "Dark Mode",
+    "ai-tools": "AI"
   },
   "projects": {
     "myProjects": "My Projects",
@@ -47,13 +49,24 @@
   },
   "hero": {
     "title": "Hi, I'm",
-    "subtitle": "Lead and Full Stack Developer | Open Source Contributor"
+    "subtitle": "Lead and Full Stack Developer | AI-Assisted Development | Open Source Contributor"
   },
   "about": {
     "title": "About Me",
-    "description": "I'm a passionate Full Stack & Lead Developer with expertise in building modern web applications. Despite working in the backend, I am very much enthusiastic about frontend technologies. My expertise includes PHP, Magento, Drupal, Prestashop, JavaScript, TypeScript, Nuxt, Vue, MySQL, Android, Flutter, Strapi. Additionally, I like to contribute to the open source community."
+    "description": "I'm a passionate Full Stack & Lead Developer with expertise in building modern web applications. Despite working in the backend, I am very much enthusiastic about frontend technologies. My expertise includes PHP, Magento, Drupal, Prestashop, JavaScript, TypeScript, Nuxt, Vue, MySQL, Android, Flutter, Strapi. Additionally, I like to contribute to the open source community. I also build open-source tools around AI coding assistants such as Claude Code and Codex, and I run language models locally."
   },
   "footer": {
-    "text": "Abdellatif EL MIZEB Portfolio Website"
+    "text": "Abdellatif EL MIZEB Portfolio Website",
+    "legal": "Legal"
+  },
+  "meta": {
+    "homeTitle": "Abdellatif EL MIZEB | Lead & Full Stack Developer",
+    "homeDescription": "Lead and Full Stack developer specializing in Magento / Adobe Commerce, Vue, Nuxt and Next.js, building open-source tools around AI coding assistants.",
+    "aboutTitle": "About",
+    "aboutDescription": "Experience, skills, clients and education of Abdellatif EL MIZEB, Lead and Full Stack developer: Magento, PHP, Vue, Nuxt, Next.js and AI-assisted development.",
+    "projectsTitle": "Open-Source Projects",
+    "projectsDescription": "Open-source projects by Abdellatif EL MIZEB: VS Code extensions and a Claude Code plugin for AI coding assistants, Magento 2 extensions, dashboards and web tools.",
+    "articlesTitle": "Articles",
+    "articlesDescription": "Technical articles on Magento, PHP, Next.js, headless commerce, web performance and AI coding assistants, from real projects."
   }
 }

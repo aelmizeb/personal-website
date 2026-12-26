@@ -4,25 +4,12 @@ import Image from 'next/image';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { staggerContainer } from '@/utils/animations';
-import { getProjects } from '@/utils/firebase';
-import { useEffect, useState } from 'react';
 import type { Project } from '@/types';
 import { basePath } from '@/utils/constants';
-import { useLanguage } from '@/app/context/LanguageContext';
 import { useTranslation } from 'react-i18next';
 
-export default function ProjectsList() {
+export default function ProjectsList({ projects }: { projects: Project[] }) {
   const { t, ready } = useTranslation();
-  const [projects, setProjects] = useState<Project[]>([])
-  const {lang} = useLanguage();
-
-  useEffect(() => {
-    const fetchProjects = async () => {
-      const data = await getProjects(lang)
-      setProjects(data)
-    }
-    fetchProjects()
-  }, [lang, ready]);
 
   if (!ready) return null;
 
