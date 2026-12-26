@@ -55,6 +55,12 @@
     "title": "À propos de moi",
     "description": "Je suis un développeur Full Stack et Lead passionné, expert dans la création d'applications web modernes. Bien que je travaille principalement en backend, je suis très enthousiaste à propos des technologies frontend. Mes compétences incluent PHP, Magento, Drupal, Prestashop, JavaScript, TypeScript, Nuxt, Vue, MySQL, Android, Flutter, Strapi. De plus, j'aime contribuer à la communauté open source. Je crée aussi des outils open source autour des assistants de code IA comme Claude Code et Codex, et je fais tourner des modèles de langage en local."
   },
+  "certificates": {
+    "title": "Formations et certificats",
+    "completion": "Certificat de complétion",
+    "testTop10": "Test de compétences réussi, classé dans le top 10 %",
+    "verify": "Vérifier le certificat"
+  },
   "footer": {
     "text": "Site portfolio d'Abdellatif EL MIZEB",
     "legal": "Informations légales"
