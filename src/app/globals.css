@@ -257,6 +257,32 @@ pre {
   color: #f9fafb;
 }
 
+.article-content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.article-content th,
+.article-content td {
+  border-bottom: 1px solid #e5e7eb; /* gray-200 */
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-content th {
+  font-weight: 600;
+}
+
+.dark .article-content th,
+.dark .article-content td {
+  border-color: #374151; /* gray-700 */
+}
+
 button:hover {
   cursor: pointer;
 }
