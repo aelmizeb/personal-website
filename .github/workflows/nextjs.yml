@@ -9,6 +9,11 @@ on:
   push:
     branches: ["main"]
 
+  # Rebuilds every day to refresh the AI statistics and the Firestore content.
+  # GitHub disables this after 60 days without activity in a public repository.
+  schedule:
+    - cron: "17 5 * * *"
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -69,6 +74,8 @@ jobs:
             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
+      - name: Refresh AI statistics
+        run: node scripts/ai-stats.mjs
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
       - name: Upload artifact

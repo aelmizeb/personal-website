@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import AiStatsSection from "@/app/components/ai-stats/AiStatsSection";
 import PageContent from "@/app/components/pages/PageContent";
+import { aiStats, splitAtStats } from "@/utils/aiStats";
 import { getLocalizedSlugs, getPageBySlug, getPages } from "@/utils/firebase";
 import { langs } from '@/utils/constants';
 import { sanitizeCmsHtml } from "@/utils/sanitize";
@@ -45,9 +47,16 @@ export default async function Page({ params }: Props) {
 
   if (!page) notFound();
 
+  const { before, after } = splitAtStats(page.content);
+
   return (
     <div className="container max-w-3xl mx-auto py-12">
-      <PageContent page={{ ...page, content: sanitizeCmsHtml(page.content) }} />
+      <PageContent
+        page={{ ...page, content: sanitizeCmsHtml(before) }}
+        contentAfter={after === null ? undefined : sanitizeCmsHtml(after)}
+      >
+        {after !== null && <AiStatsSection stats={aiStats} lang={lang} />}
+      </PageContent>
     </div>
   );
 }

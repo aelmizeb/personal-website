@@ -16,7 +16,8 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "vitest",
-    "articles": "node scripts/articles.mjs"
+    "articles": "node scripts/articles.mjs",
+    "ai-stats": "node scripts/ai-stats.mjs"
   },
   "dependencies": {
     "@heroicons/react": "2.2.0",

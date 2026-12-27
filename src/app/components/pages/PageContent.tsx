@@ -3,8 +3,14 @@
 import { motion } from 'framer-motion';
 import { fadeInDown } from '@/utils/animations';
 import { Page } from '@/types';
+import type { ReactNode } from 'react';
 
-export default function PageContent({ page }: { page: Page } ) {
+// `children` go between the page content and `contentAfter`, the rest of it.
+export default function PageContent({ page, contentAfter, children }: {
+  page: Page;
+  contentAfter?: string;
+  children?: ReactNode;
+}) {
   return (
     <div className="container max-w-7xl mx-auto py-12">
       <motion.h1
@@ -18,6 +24,15 @@ export default function PageContent({ page }: { page: Page } ) {
         className="article-content"
         dangerouslySetInnerHTML={{ __html: page.content }}
       />
+
+      {children}
+
+      {contentAfter && (
+        <div
+          className="article-content"
+          dangerouslySetInnerHTML={{ __html: contentAfter }}
+        />
+      )}
     </div>
   );
 }

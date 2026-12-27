@@ -17,6 +17,12 @@ The static build fetches Google Fonts and content from Firebase, so it requires 
 
 ESLint stays on version 9 because the React, import, and accessibility plugins in Next.js's ESLint configuration do not support ESLint 10 yet. TypeScript stays on version 6 because Next.js and typescript-eslint use its JavaScript API, which [TypeScript 7.0 does not provide](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/).
 
+### AI statistics
+
+The model rankings and the usage chart of the AI page come from `public/data/ai-stats.json`. The deploy workflow refreshes this file before each build and runs every day; `npm run ai-stats` does the same locally. If a source is unavailable, its previous data and date are kept.
+
+The section appears where a page's Firestore content contains the comment `<!-- ai-stats -->`.
+
 ## 🔎 Preview
 [See result](https://aelmizeb.github.io/personal-website/)
 
