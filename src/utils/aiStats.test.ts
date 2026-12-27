@@ -58,9 +58,11 @@ describe("formatDay", () => {
 
 describe("ai-stats.json", () => {
   it("has ten models of each type and shares between 0 and 100", () => {
-    expect(aiStats.rankings.closed.every((m) => !m.open)).toBe(true);
-    expect(aiStats.rankings.open.every((m) => m.open)).toBe(true);
-    expect([aiStats.rankings.closed.length, aiStats.rankings.open.length]).toEqual([10, 10]);
+    for (const { closed, open } of [aiStats.webdev, aiStats.text]) {
+      expect(closed.every((m) => !m.open)).toBe(true);
+      expect(open.every((m) => m.open)).toBe(true);
+      expect([closed.length, open.length]).toEqual([10, 10]);
+    }
     expect(aiStats.usage.weeks.every(({ open }) => open >= 0 && open <= 100)).toBe(true);
   });
 });

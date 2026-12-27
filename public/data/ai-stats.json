@@ -1,5 +1,173 @@
 {
-  "rankings": {
+  "webdev": {
+    "updatedAt": "2026-12-27",
+    "asOf": "2026-12-23",
+    "closed": [
+      {
+        "rank": 1,
+        "name": "GPT-6.3 Astra",
+        "lab": "OpenAI",
+        "open": false,
+        "license": "Proprietary",
+        "score": 1938
+      },
+      {
+        "rank": 2,
+        "name": "Claude Opus 5.6",
+        "lab": "Anthropic",
+        "open": false,
+        "license": "Proprietary",
+        "score": 1853
+      },
+      {
+        "rank": 3,
+        "name": "Claude Opus 5.5",
+        "lab": "Anthropic",
+        "open": false,
+        "license": "Proprietary",
+        "score": 1820
+      },
+      {
+        "rank": 4,
+        "name": "Claude Fable 5.2",
+        "lab": "Anthropic",
+        "open": false,
+        "license": "Proprietary",
+        "score": 1815
+      },
+      {
+        "rank": 5,
+        "name": "Kimi K3.2 Flash",
+        "lab": "Moonshot AI",
+        "open": false,
+        "license": "Proprietary",
+        "score": 1780
+      },
+      {
+        "rank": 6,
+        "name": "GPT-6.2 Astra",
+        "lab": "OpenAI",
+        "open": false,
+        "license": "Proprietary",
+        "score": 1779
+      },
+      {
+        "rank": 7,
+        "name": "Claude Sonnet 5.5",
+        "lab": "Anthropic",
+        "open": false,
+        "license": "Proprietary",
+        "score": 1771
+      },
+      {
+        "rank": 8,
+        "name": "GPT-6 Astra",
+        "lab": "OpenAI",
+        "open": false,
+        "license": "Proprietary",
+        "score": 1766
+      },
+      {
+        "rank": 9,
+        "name": "Gemini 4 Neon",
+        "lab": "Google",
+        "open": false,
+        "license": "Proprietary",
+        "score": 1762
+      },
+      {
+        "rank": 10,
+        "name": "Gemini 4 Carbon",
+        "lab": "Google",
+        "open": false,
+        "license": "Proprietary",
+        "score": 1758
+      }
+    ],
+    "open": [
+      {
+        "rank": 19,
+        "name": "DeepSeek-V4.1-Flash-20261214",
+        "lab": "DeepSeek",
+        "open": true,
+        "license": "MIT",
+        "score": 1701
+      },
+      {
+        "rank": 23,
+        "name": "GLM-5.4",
+        "lab": "Z.ai",
+        "open": true,
+        "license": "GLM-5.4 License",
+        "score": 1692
+      },
+      {
+        "rank": 25,
+        "name": "Kimi K3.1 Pro",
+        "lab": "Moonshot AI",
+        "open": true,
+        "license": "Kimi K3.1 Pro License",
+        "score": 1682
+      },
+      {
+        "rank": 29,
+        "name": "Kimi K3",
+        "lab": "Moonshot AI",
+        "open": true,
+        "license": "Kimi K3 license",
+        "score": 1659
+      },
+      {
+        "rank": 30,
+        "name": "DeepSeek-V4.1-Flash-20261017",
+        "lab": "DeepSeek",
+        "open": true,
+        "license": "MIT",
+        "score": 1657
+      },
+      {
+        "rank": 31,
+        "name": "Mistral 5 Flash",
+        "lab": "Mistral AI",
+        "open": true,
+        "license": "Mistral Ecosystem Open-Weight 5",
+        "score": 1657
+      },
+      {
+        "rank": 37,
+        "name": "Inkling 2 Small",
+        "lab": "Thinking Machines",
+        "open": true,
+        "license": "Apache 2.0",
+        "score": 1639
+      },
+      {
+        "rank": 38,
+        "name": "MiMo-V2.6-Flash",
+        "lab": "Xiaomi",
+        "open": true,
+        "license": "MIT",
+        "score": 1636
+      },
+      {
+        "rank": 39,
+        "name": "Hy4 preview",
+        "lab": "Tencent",
+        "open": true,
+        "license": "Apache 2.0",
+        "score": 1631
+      },
+      {
+        "rank": 40,
+        "name": "Qwen3.8-Flash-Next",
+        "lab": "Alibaba",
+        "open": true,
+        "license": "qwen-community-1.0",
+        "score": 1628
+      }
+    ]
+  },
+  "text": {
     "updatedAt": "2026-12-27",
     "asOf": "2026-12-24",
     "closed": [

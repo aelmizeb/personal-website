@@ -79,6 +79,11 @@
     "rankingsTitle": "Classement des modèles d'IA",
     "updated": "Données actualisées le {{date}}",
     "rankingsIntro": "« Gratuit » désigne ici un modèle à poids ouverts : on peut le télécharger et le faire tourner sur sa propre machine, dans les limites de sa licence. « Payant » désigne un modèle propriétaire, accessible seulement par un abonnement ou une API, parfois avec une offre gratuite limitée.",
+    "boardLabel": "Choix du classement",
+    "boards": {
+      "webdev": "Développement web",
+      "text": "Général"
+    },
     "closedTable": "Modèles payants",
     "openTable": "Modèles gratuits",
     "allTable": "Payants et gratuits réunis",
@@ -91,7 +96,10 @@
     "type": "Type",
     "closed": "Payant",
     "open": "Gratuit",
-    "rankingsNote": "Score Arena (texte, toutes catégories), établi à partir de votes d'utilisateurs qui comparent des réponses à l'aveugle. Les écarts de quelques points ne sont pas significatifs. Seule la meilleure variante de chaque modèle est retenue, et le rang général est recalculé en conséquence.",
+    "rankingsNotes": {
+      "webdev": "Score Arena WebDev : des utilisateurs comparent à l'aveugle les pages et applications web créées par deux modèles à partir de la même demande. Les écarts de quelques points ne sont pas significatifs. Pour chaque modèle, seule la mieux classée des variantes évaluées par Arena est retenue, et le rang général est recalculé en conséquence.",
+      "text": "Score Arena Texte, toutes catégories : des utilisateurs comparent à l'aveugle les réponses de deux modèles à la même question. Les écarts de quelques points ne sont pas significatifs. Pour chaque modèle, seule la mieux classée des variantes évaluées par Arena est retenue, et le rang général est recalculé en conséquence."
+    },
     "rankingsSource": "Source : <0>Arena</0>, classement du {{date}}, <1>CC BY 4.0</1>.",
     "usageTitle": "Gratuit ou payant : l'évolution de l'usage",
     "usageIntro": "Part des tokens traités par les modèles gratuits et payants sur Vercel AI Gateway, en moyenne par semaine.",

@@ -1,10 +1,15 @@
 'use client'
 
+import { useState } from 'react';
 import { ArrowPathIcon } from '@heroicons/react/24/outline';
 import { formatDay, type AiStats } from '@/utils/aiStats';
 import { Trans, useTranslation } from 'react-i18next';
 import ModelRankings from './ModelRankings';
 import UsageChart from './UsageChart';
+
+// The first one is shown by default.
+const BOARDS = ['webdev', 'text'] as const;
+type Board = typeof BOARDS[number];
 
 const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 
@@ -16,6 +21,34 @@ function UpdatedBadge({ date, lang }: { date: string; lang: string }) {
       <ArrowPathIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
       <time dateTime={date}>{t('aiStats.updated', { date: formatDay(date, lang) })}</time>
     </p>
+  );
+}
+
+function BoardSwitch({ board, onChange }: { board: Board; onChange: (board: Board) => void }) {
+  const { t } = useTranslation();
+
+  return (
+    <div
+      role="group"
+      aria-label={t('aiStats.boardLabel')}
+      className="inline-flex rounded-lg bg-surface-muted p-1 text-sm font-semibold dark:bg-gray-800"
+    >
+      {BOARDS.map((value) => (
+        <button
+          key={value}
+          type="button"
+          aria-pressed={value === board}
+          onClick={() => onChange(value)}
+          className={`rounded-md px-4 py-2 transition-colors ${
+            value === board
+              ? 'bg-primary text-white'
+              : 'text-gray-700 hover:text-primary dark:text-gray-300 dark:hover:text-white'
+          }`}
+        >
+          {t(`aiStats.boards.${value}`)}
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -40,19 +73,22 @@ function Source({ note, source, url, date }: { note: string; source: string; url
 
 export default function AiStatsSection({ stats, lang }: { stats: AiStats; lang: string }) {
   const { t } = useTranslation();
-  const { rankings, usage } = stats;
+  const [board, setBoard] = useState<Board>(BOARDS[0]);
+  const { usage } = stats;
+  const ranking = stats[board];
 
   return (
     <section className="article-content my-10">
       <h2>{t('aiStats.rankingsTitle')}</h2>
-      <UpdatedBadge date={rankings.updatedAt} lang={lang} />
+      <UpdatedBadge date={ranking.updatedAt} lang={lang} />
       <p>{t('aiStats.rankingsIntro')}</p>
-      <ModelRankings rankings={rankings} />
+      <BoardSwitch board={board} onChange={setBoard} />
+      <ModelRankings ranking={ranking} />
       <Source
-        note="aiStats.rankingsNote"
+        note={`aiStats.rankingsNotes.${board}`}
         source="aiStats.rankingsSource"
         url="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
-        date={formatDay(rankings.asOf, lang)}
+        date={formatDay(ranking.asOf, lang)}
       />
 
       <h2>{t('aiStats.usageTitle')}</h2>

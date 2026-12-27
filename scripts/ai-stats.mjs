@@ -5,7 +5,7 @@
 //   node scripts/ai-stats.mjs
 //
 // Sources, both CC BY 4.0 and readable without a key:
-// - Arena leaderboard (text, overall): https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset
+// - Arena leaderboards (WebDev and text): https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset
 // - Vercel AI Gateway leaderboards: https://vercel.com/docs/ai-gateway/leaderboards
 //
 // If a source fails, its previous data is kept, with its own dates, so an
@@ -104,10 +104,11 @@ async function getJson(url) {
   }
 }
 
-async function fetchRankings(today) {
+// `board` is a leaderboard of the Arena dataset: "webdev" or "text".
+async function fetchRankings(board, today) {
   const query = new URLSearchParams({
     dataset: "lmarena-ai/leaderboard-dataset",
-    config: "text",
+    config: board,
     split: "latest",
     where: `"category"='overall'`,
     orderby: '"rank"',
@@ -117,7 +118,7 @@ async function fetchRankings(today) {
   const entries = rows.map((r) => r.row);
   const rankings = rankModels(entries);
   if ([rankings.closed, rankings.open].some((list) => list.length < TOP)) {
-    throw new Error("Arena: fewer models than expected");
+    throw new Error(`Arena ${board}: fewer models than expected`);
   }
   return { updatedAt: today, asOf: entries[0].leaderboard_publish_date, ...rankings };
 }
@@ -140,8 +141,8 @@ async function previousData() {
   const committed = JSON.parse(readFileSync(FILE, "utf8"));
   try {
     const deployed = await getJson(DEPLOYED);
-    const newest = (key) => (deployed[key].updatedAt > committed[key].updatedAt ? deployed[key] : committed[key]);
-    return { rankings: newest("rankings"), usage: newest("usage") };
+    const newest = (key) => (deployed[key]?.updatedAt > committed[key].updatedAt ? deployed[key] : committed[key]);
+    return Object.fromEntries(Object.keys(committed).map((key) => [key, newest(key)]));
   } catch {
     return committed;
   }
@@ -149,19 +150,23 @@ async function previousData() {
 
 async function main() {
   const today = new Date().toISOString().slice(0, 10);
-  const [rankings, usage] = await Promise.allSettled([fetchRankings(today), fetchUsage(today)]);
-  const data = { rankings: rankings.value, usage: usage.value };
+  const results = await Promise.allSettled([
+    fetchRankings("webdev", today),
+    fetchRankings("text", today),
+    fetchUsage(today),
+  ]);
+  const [webdev, text, usage] = results.map((r) => r.value);
+  const data = { webdev, text, usage };
 
-  const failed = [rankings, usage].filter((r) => r.status === "rejected");
+  const failed = results.filter((r) => r.status === "rejected");
   if (failed.length) {
     for (const { reason } of failed) console.log(`::warning::AI stats not refreshed, ${reason.message}`);
     const previous = await previousData();
-    data.rankings ??= previous.rankings;
-    data.usage ??= previous.usage;
+    for (const key of Object.keys(data)) data[key] ??= previous[key];
   }
 
   writeFileSync(FILE, `${JSON.stringify(data, null, 2)}\n`);
-  console.log(`AI stats: rankings as of ${data.rankings.asOf}, usage as of ${data.usage.asOf}`);
+  console.log(`AI stats: ${Object.entries(data).map(([key, { asOf }]) => `${key} as of ${asOf}`).join(", ")}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await main();

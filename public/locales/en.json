@@ -79,6 +79,11 @@
     "rankingsTitle": "AI Model Rankings",
     "updated": "Data updated on {{date}}",
     "rankingsIntro": "“Free” here means an open-weight model: you can download it and run it on your own machine, within the limits of its license. “Paid” means a proprietary model, available only through a subscription or an API, sometimes with a limited free tier.",
+    "boardLabel": "Choose a ranking",
+    "boards": {
+      "webdev": "Web development",
+      "text": "General"
+    },
     "closedTable": "Paid Models",
     "openTable": "Free Models",
     "allTable": "Paid and Free Together",
@@ -91,7 +96,10 @@
     "type": "Type",
     "closed": "Paid",
     "open": "Free",
-    "rankingsNote": "Arena score (text, all categories), based on votes from users who compare answers blindly. Differences of a few points are not significant. Only the best variant of each model is kept, and the overall rank is recalculated accordingly.",
+    "rankingsNotes": {
+      "webdev": "Arena WebDev score: users blindly compare the web pages and apps that two models build from the same request. Differences of a few points are not significant. For each model, only the best ranked of the variants Arena evaluates is kept, and the overall rank is recalculated accordingly.",
+      "text": "Arena Text score, all categories: users blindly compare the answers of two models to the same question. Differences of a few points are not significant. For each model, only the best ranked of the variants Arena evaluates is kept, and the overall rank is recalculated accordingly."
+    },
     "rankingsSource": "Source: <0>Arena</0>, leaderboard of {{date}}, <1>CC BY 4.0</1>.",
     "usageTitle": "Free or Paid: How Usage Is Changing",
     "usageIntro": "Share of tokens processed by free and paid models on Vercel AI Gateway, as weekly averages.",

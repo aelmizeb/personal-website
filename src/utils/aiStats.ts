@@ -11,8 +11,11 @@ export type RankedModel = {
 
 export type UsageWeek = { week: string; open: number };
 
+export type Ranking = { updatedAt: string; asOf: string; closed: RankedModel[]; open: RankedModel[] };
+
 export type AiStats = {
-  rankings: { updatedAt: string; asOf: string; closed: RankedModel[]; open: RankedModel[] };
+  webdev: Ranking;
+  text: Ranking;
   usage: { updatedAt: string; asOf: string; weeks: UsageWeek[] };
 };
 

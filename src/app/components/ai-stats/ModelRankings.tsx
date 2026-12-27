@@ -1,6 +1,6 @@
 'use client'
 
-import type { AiStats, RankedModel } from '@/utils/aiStats';
+import type { RankedModel, Ranking } from '@/utils/aiStats';
 import { useTranslation } from 'react-i18next';
 
 type Column = 'rank' | 'overallRank' | 'model' | 'lab' | 'type' | 'license' | 'score';
@@ -74,20 +74,20 @@ function TypeBadge({ open }: { open: boolean }) {
   );
 }
 
-export default function ModelRankings({ rankings }: { rankings: AiStats['rankings'] }) {
+export default function ModelRankings({ ranking }: { ranking: Ranking }) {
   const { t } = useTranslation();
-  const all = [...rankings.closed, ...rankings.open].sort((a, b) => a.rank - b.rank);
+  const all = [...ranking.closed, ...ranking.open].sort((a, b) => a.rank - b.rank);
 
   return (
     <>
       <RankingTable
         title={t('aiStats.closedTable')}
-        models={rankings.closed}
+        models={ranking.closed}
         columns={['rank', 'model', 'lab', 'score']}
       />
       <RankingTable
         title={t('aiStats.openTable')}
-        models={rankings.open}
+        models={ranking.open}
         columns={['rank', 'model', 'lab', 'license', 'score']}
       />
       <RankingTable
