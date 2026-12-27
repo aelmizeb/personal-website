@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 // Refreshes public/data/ai-stats.json, the data behind the rankings and the
-// usage chart of the AI page. The deploy workflow runs it before every build.
+// charts of the AI page. The deploy workflow runs it before every build.
 //
 //   node scripts/ai-stats.mjs
 //
-// Sources, both CC BY 4.0 and readable without a key:
+// Sources, all readable without a key. The first two are CC BY 4.0, the third is
+// free to reuse with a link:
 // - Arena leaderboards (WebDev and text): https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset
 // - Vercel AI Gateway leaderboards: https://vercel.com/docs/ai-gateway/leaderboards
+// - RAMList RAM Price Index: https://ramlist.com/ram-price-index
 //
 // If a source fails, its previous data is kept, with its own dates, so an
 // outage never breaks the deployment or shows old numbers as new.
@@ -64,22 +66,44 @@ export function rankModels(rows) {
   };
 }
 
-// Weekly means of the daily share of tokens going to open-weight labs. Weeks
-// are counted back from the last complete day, so every point covers 7 days.
+// Weekly means of daily values, as [last day of the week, mean] pairs. Weeks are
+// counted back from the last day, so every point covers 7 days.
+function weeklyMeans(days) {
+  const dates = [...days.keys()].sort();
+  const weeks = [];
+  for (let end = dates.length; end >= 7; end -= 7) {
+    const week = dates.slice(end - 7, end);
+    weeks.unshift([week[6], week.reduce((sum, date) => sum + days.get(date), 0) / 7]);
+  }
+  return weeks;
+}
+
+// Share of tokens going to open-weight labs. The current day is incomplete.
 export function weeklyOpenShare(rows, today) {
   const days = new Map();
   for (const { date, metric, name, share_percent } of rows) {
     if (metric !== "tokens" || date >= today) continue;
     days.set(date, (days.get(date) ?? 0) + (OPEN_LABS.has(name) ? share_percent : 0));
   }
-  const dates = [...days.keys()].sort();
-  const weeks = [];
-  for (let end = dates.length; end >= 7; end -= 7) {
-    const week = dates.slice(end - 7, end);
-    const mean = week.reduce((sum, d) => sum + days.get(d), 0) / 7;
-    weeks.unshift({ week: week[6], open: round(mean) });
-  }
-  return weeks;
+  return weeklyMeans(days).map(([week, mean]) => ({ week, open: round(mean) }));
+}
+
+// Median prices of 32 GB kits, from the RAMList CSV export.
+export function weeklyRamPrices(csv, today) {
+  const [header, ...lines] = csv.trim().split(/\r?\n/).map((line) => line.split(","));
+  const series = (name) => {
+    const column = header.indexOf(name);
+    if (column === -1) throw new Error(`RAMList: no "${name}" column`);
+    const days = new Map(lines.filter(([date]) => date < today).map((line) => [line[0], Number(line[column])]));
+    if ([...days.values()].some((price) => !(price > 0))) throw new Error(`RAMList: missing prices in "${name}"`);
+    return weeklyMeans(days);
+  };
+  const ddr4 = series("ddr4_32gb_median");
+  return series("ddr5_32gb_median").map(([week, mean], i) => ({
+    week,
+    ddr5: Math.round(mean),
+    ddr4: Math.round(ddr4[i][1]),
+  }));
 }
 
 // Labs missing from both lists above count as closed: say so once they matter.
@@ -91,12 +115,12 @@ export function unknownLabs(rows, threshold = 2) {
     .filter((name) => !OPEN_LABS.has(name) && !CLOSED_LABS.has(name));
 }
 
-async function getJson(url) {
+async function get(url, type = "json") {
   for (let attempt = 1; ; attempt++) {
     try {
       const res = await fetch(url, { signal: AbortSignal.timeout(60_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await res.json();
+      return await res[type]();
     } catch (error) {
       if (attempt === 3) throw new Error(`${new URL(url).host}: ${error.message}`);
       await new Promise((r) => setTimeout(r, attempt * 5000));
@@ -114,7 +138,7 @@ async function fetchRankings(board, today) {
     orderby: '"rank"',
     length: "100",
   });
-  const { rows } = await getJson(`https://datasets-server.huggingface.co/filter?${query}`);
+  const { rows } = await get(`https://datasets-server.huggingface.co/filter?${query}`);
   const entries = rows.map((r) => r.row);
   const rankings = rankModels(entries);
   if ([rankings.closed, rankings.open].some((list) => list.length < TOP)) {
@@ -127,7 +151,7 @@ async function fetchUsage(today) {
   const from = new Date(`${today}T00:00:00Z`);
   from.setUTCFullYear(from.getUTCFullYear() - 1);
   const query = new URLSearchParams({ dataset: "labs", modality: "all", from: from.toISOString().slice(0, 10) });
-  const { rows } = await getJson(`https://vercel.com/api/ai/leaderboard-export?${query}`);
+  const { rows } = await get(`https://vercel.com/api/ai/leaderboard-export?${query}`);
   const weeks = weeklyOpenShare(rows, today);
   if (weeks.length < 40) throw new Error("Vercel: fewer weeks than expected");
   for (const lab of unknownLabs(rows)) {
@@ -136,11 +160,17 @@ async function fetchUsage(today) {
   return { updatedAt: today, asOf: weeks.at(-1).week, weeks };
 }
 
+async function fetchRam(today) {
+  const weeks = weeklyRamPrices(await get("https://ramlist.com/ram-price-index.csv", "text"), today);
+  if (weeks.length < 20) throw new Error("RAMList: fewer weeks than expected");
+  return { updatedAt: today, asOf: weeks.at(-1).week, weeks };
+}
+
 // The deployed file is usually fresher than the committed one.
 async function previousData() {
   const committed = JSON.parse(readFileSync(FILE, "utf8"));
   try {
-    const deployed = await getJson(DEPLOYED);
+    const deployed = await get(DEPLOYED);
     const newest = (key) => (deployed[key]?.updatedAt > committed[key].updatedAt ? deployed[key] : committed[key]);
     return Object.fromEntries(Object.keys(committed).map((key) => [key, newest(key)]));
   } catch {
@@ -154,9 +184,10 @@ async function main() {
     fetchRankings("webdev", today),
     fetchRankings("text", today),
     fetchUsage(today),
+    fetchRam(today),
   ]);
-  const [webdev, text, usage] = results.map((r) => r.value);
-  const data = { webdev, text, usage };
+  const [webdev, text, usage, ram] = results.map((r) => r.value);
+  const data = { webdev, text, usage, ram };
 
   const failed = results.filter((r) => r.status === "rejected");
   if (failed.length) {

@@ -5,6 +5,7 @@ import { ArrowPathIcon } from '@heroicons/react/24/outline';
 import { formatDay, type AiStats } from '@/utils/aiStats';
 import { Trans, useTranslation } from 'react-i18next';
 import ModelRankings from './ModelRankings';
+import RamChart from './RamChart';
 import UsageChart from './UsageChart';
 
 // The first one is shown by default.
@@ -74,7 +75,7 @@ function Source({ note, source, url, date }: { note: string; source: string; url
 export default function AiStatsSection({ stats, lang }: { stats: AiStats; lang: string }) {
   const { t } = useTranslation();
   const [board, setBoard] = useState<Board>(BOARDS[0]);
-  const { usage } = stats;
+  const { usage, ram } = stats;
   const ranking = stats[board];
 
   return (
@@ -100,6 +101,17 @@ export default function AiStatsSection({ stats, lang }: { stats: AiStats; lang: 
         source="aiStats.usageSource"
         url="https://vercel.com/ai-gateway/leaderboards/models"
         date={formatDay(usage.asOf, lang)}
+      />
+
+      <h2>{t('aiStats.ramTitle')}</h2>
+      <UpdatedBadge date={ram.updatedAt} lang={lang} />
+      <p>{t('aiStats.ramIntro')}</p>
+      <RamChart weeks={ram.weeks} lang={lang} />
+      <Source
+        note="aiStats.ramNote"
+        source="aiStats.ramSource"
+        url="https://ramlist.com/ram-price-index"
+        date={formatDay(ram.asOf, lang)}
       />
     </section>
   );

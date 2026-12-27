@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { rankModels, unknownLabs, weeklyOpenShare } from "../../scripts/ai-stats.mjs";
-import { aiStats, formatDay, splitAtStats } from "./aiStats";
+import { rankModels, unknownLabs, weeklyOpenShare, weeklyRamPrices } from "../../scripts/ai-stats.mjs";
+import { aiStats, formatDay, priceTicks, splitAtStats } from "./aiStats";
 
 const row = (model_name: string, rating: number, license = "Proprietary") =>
   ({ model_name, rating, license, organization: "openai" });
@@ -26,6 +26,27 @@ describe("weeklyOpenShare", () => {
 
   it("averages full weeks and leaves out the current day", () => {
     expect(weeklyOpenShare(rows, day(9))).toEqual([{ week: day(8), open: 60 }]);
+  });
+});
+
+describe("weeklyRamPrices", () => {
+  const csv = (price: string) => ["date,ddr4_32gb_median,ddr5_32gb_median",
+    ...Array.from({ length: 8 }, (_, i) => `2026-12-0${i + 1},200.40,${i === 7 ? "9999" : price}`)].join("\n");
+
+  it("averages full weeks and leaves out the current day", () => {
+    expect(weeklyRamPrices(csv("600.00"), "2026-12-08")).toEqual([{ week: "2026-12-07", ddr5: 600, ddr4: 200 }]);
+  });
+
+  it("rejects missing prices and columns", () => {
+    expect(() => weeklyRamPrices(csv(""), "2026-12-08")).toThrow("missing prices");
+    expect(() => weeklyRamPrices("date,other\n2026-12-01,1", "2026-12-08")).toThrow("column");
+  });
+});
+
+describe("priceTicks", () => {
+  it("covers the highest price with round values", () => {
+    expect(priceTicks(635)).toEqual([0, 200, 400, 600, 800]);
+    expect(priceTicks(5200)).toEqual([0, 2000, 4000, 6000, 8000]);
   });
 });
 

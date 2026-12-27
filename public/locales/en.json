@@ -107,9 +107,18 @@
     "openModels": "Free models",
     "weekEnding": "Week ending {{date}}",
     "percent": "{{value}}%",
-    "chartLabel": "Share of processed tokens going to free models: {{first}} in the week ending {{firstDate}}, {{last}} in the week ending {{lastDate}}. Use the left and right arrow keys to move through the weeks.",
     "showTable": "View the weekly data",
     "usageNote": "Estimate: each lab is classified by the type of its most used models, which can differ by a few points from the figures Vercel publishes. This data reflects usage by Vercel's customers, not the whole market.",
-    "usageSource": "Source: <0>Vercel AI Gateway Leaderboard Data</0>, up to {{date}}, <1>CC BY 4.0</1>, grouped here by model type."
+    "usageSource": "Source: <0>Vercel AI Gateway Leaderboard Data</0>, up to {{date}}, <1>CC BY 4.0</1>, grouped here by model type.",
+    "usageLabel": "Share of processed tokens going to free models: {{first}} in the week ending {{firstDate}}, {{last}} in the week ending {{lastDate}}.",
+    "chartKeys": "Use the left and right arrow keys to move through the weeks.",
+    "ramTitle": "RAM Prices Over Time",
+    "ramIntro": "Memory is often what limits the size of the models you can run at home. This is the median price of a new 32 GB kit, as a weekly average.",
+    "ddr5": "DDR5, 32 GB",
+    "ddr4": "DDR4, 32 GB",
+    "dollars": "${{value}}",
+    "ramLabel": "Median price of a 32 GB kit, from the week ending {{firstDate}} to the week ending {{lastDate}}: DDR5 goes from {{firstDdr5}} to {{lastDdr5}}, DDR4 from {{firstDdr4}} to {{lastDdr4}}.",
+    "ramNote": "Prices in US dollars from American sellers (Newegg, eBay, Walmart and Best Buy): they show the trend, not the exact price in other countries. This source's history starts in June 2026.",
+    "ramSource": "Source: <0>RAMList RAM Price Index</0>, up to {{date}}."
   }
 }

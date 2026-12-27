@@ -107,9 +107,18 @@
     "openModels": "Modèles gratuits",
     "weekEnding": "Semaine se terminant le {{date}}",
     "percent": "{{value}} %",
-    "chartLabel": "Part des modèles gratuits dans les tokens traités : {{first}} la semaine se terminant le {{firstDate}}, {{last}} la semaine se terminant le {{lastDate}}. Utilisez les flèches gauche et droite pour parcourir les semaines.",
     "showTable": "Voir les données par semaine",
     "usageNote": "Estimation : chaque laboratoire est classé selon le type de ses modèles les plus utilisés, ce qui peut donner quelques points d'écart avec les chiffres publiés par Vercel. Ces données reflètent l'usage des clients de Vercel, pas l'ensemble du marché.",
-    "usageSource": "Source : <0>Vercel AI Gateway Leaderboard Data</0>, jusqu'au {{date}}, <1>CC BY 4.0</1>, données regroupées par type de modèle."
+    "usageSource": "Source : <0>Vercel AI Gateway Leaderboard Data</0>, jusqu'au {{date}}, <1>CC BY 4.0</1>, données regroupées par type de modèle.",
+    "usageLabel": "Part des modèles gratuits dans les tokens traités : {{first}} la semaine se terminant le {{firstDate}}, {{last}} la semaine se terminant le {{lastDate}}.",
+    "chartKeys": "Utilisez les flèches gauche et droite pour parcourir les semaines.",
+    "ramTitle": "Prix de la RAM : l'évolution",
+    "ramIntro": "La mémoire est souvent ce qui limite la taille des modèles qu'on peut faire tourner chez soi. Voici le prix médian d'un kit neuf de 32 Go, en moyenne par semaine.",
+    "ddr5": "DDR5, 32 Go",
+    "ddr4": "DDR4, 32 Go",
+    "dollars": "{{value}} $",
+    "ramLabel": "Prix médian d'un kit de 32 Go, de la semaine se terminant le {{firstDate}} à celle se terminant le {{lastDate}} : la DDR5 passe de {{firstDdr5}} à {{lastDdr5}}, la DDR4 de {{firstDdr4}} à {{lastDdr4}}.",
+    "ramNote": "Prix en dollars, relevés chez des vendeurs américains (Newegg, eBay, Walmart et Best Buy) : ils montrent la tendance, pas le prix exact en France. L'historique de cette source commence en juin 2026.",
+    "ramSource": "Source : <0>RAMList RAM Price Index</0>, jusqu'au {{date}}."
   }
 }

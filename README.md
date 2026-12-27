@@ -19,7 +19,7 @@ ESLint stays on version 9 because the React, import, and accessibility plugins i
 
 ### AI statistics
 
-The model rankings and the usage chart of the AI page come from `public/data/ai-stats.json`. The deploy workflow refreshes this file before each build and runs every day; `npm run ai-stats` does the same locally. If a source is unavailable, its previous data and date are kept.
+The model rankings and the charts (model usage and RAM prices) of the AI page come from `public/data/ai-stats.json`. The deploy workflow refreshes this file before each build and runs every day; `npm run ai-stats` does the same locally. If a source is unavailable, its previous data and date are kept.
 
 The section appears where a page's Firestore content contains the comment `<!-- ai-stats -->`.
 

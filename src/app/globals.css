@@ -11,9 +11,11 @@
   --color-surface-muted: #e2eaf4;
   --color-surface-edge: #ccd8e6;
 
-  /* AI statistics: colors checked for color blindness on both themes */
+  /* AI statistics: each pair is checked for color blindness on both themes */
   --color-usage-open: #257de0;
   --color-usage-closed: #f47230;
+  --color-ram-ddr5: #6a4ce2;
+  --color-ram-ddr4: #00b894;
 
   --font-sans: 'Inter', sans-serif;
 
@@ -27,6 +29,8 @@
 .dark {
   --color-usage-open: #338ced;
   --color-usage-closed: #e76624;
+  --color-ram-ddr5: #9887ef;
+  --color-ram-ddr4: #00a888;
 }
 
 /* Keep the original dark palette; use deeper accents on pale light surfaces. */
